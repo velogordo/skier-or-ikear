@@ -356,7 +356,8 @@ function shareOrCopy(text, url, toastEl, copiedMsg = "Copied. Paste it in the gr
     try { navigator.clipboard.writeText(full).then(() => say(copiedMsg), manual); } catch (e) { manual(); }
   };
   if (navigator.share) {
-    navigator.share({ title: "Skier or IKEA-r?", text, url }).catch(err => { if (err && err.name !== "AbortError") copy(); });
+    // Link goes inside the text: many share targets (WhatsApp, Messenger, Instagram, some Android apps) drop the separate url field.
+    navigator.share({ title: "Skier or IKEA-r?", text: full }).catch(err => { if (err && err.name !== "AbortError") copy(); });
   } else copy();
 }
 
